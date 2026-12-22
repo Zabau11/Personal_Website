@@ -1,29 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Work | David Sabau</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta
-      name="description"
-      content="Selected product and AI projects by David Sabau."
-    />
-    <meta name="theme-color" content="#13110d" />
+    <meta name="description" content="Selected product and AI projects by David Sabau." />
+    <meta name="theme-color" content="#15263a" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="zabau.ceo" />
     <meta property="og:url" content="https://zabau.ceo/projects.html" />
     <meta property="og:title" content="Work | David Sabau" />
     <meta property="og:description" content="Selected product and AI projects by David Sabau." />
-    <meta property="og:image" content="https://zabau.ceo/images/preview.png?v=20260901" />
-    <meta property="og:image:alt" content="Current zabau.ceo home: david@zabau terminal with the now pane, work/, and thoughts/." />
+    <meta property="og:image" content="https://zabau.ceo/images/preview.png?v=alpenglow" />
+    <meta
+      property="og:image:alt"
+      content="David Sabau with a pixel runner above a mountain lake at dusk."
+    />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Work | David Sabau" />
     <meta name="twitter:description" content="Selected product and AI projects by David Sabau." />
-    <meta name="twitter:image" content="https://zabau.ceo/images/preview.png?v=20260901" />
+    <meta name="twitter:image" content="https://zabau.ceo/images/preview.png?v=alpenglow" />
     <script>
       window.va =
         window.va ||
@@ -32,227 +32,117 @@
         };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script>
-      (() => {
-        const storedTheme = (() => {
-          try {
-            return localStorage.getItem("theme");
-          } catch {
-            return null;
-          }
-        })();
-        const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-        const theme = storedTheme || (prefersLight ? "light" : "dark");
-        document.documentElement.dataset.theme = theme;
-      })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
-      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="./fonts/nothing-you-could-do.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./fonts/shantell-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script defer blocking="render" src="./ink.js"></script>
+    <script defer blocking="render" src="./sky.js"></script>
+    <script defer blocking="render" src="./landscape.js"></script>
+    <script defer blocking="render" src="./motion.js"></script>
   </head>
-  <body class="work-page">
-    <div class="tty site-root subpage-root">
-      <header class="tty-bar">
-        <a class="tty-bar__id" href="./index.html" aria-label="David Sabau home">
-          <span class="tty-bar__full">david@zabau</span><span class="tty-bar__prompt">:~</span>
-          <span class="tty-bar__short">zabau</span>
+  <body>
+    <main id="work">
+      <nav class="pages" aria-label="Pages">
+        <a class="link" href="./index.html">
+          <svg class="arrow back" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M15 8H2M7.5 2.5L2 8L7.5 13.5" />
+          </svg>
+          <span>Home</span></a
+        >
+        <a class="link" href="./thoughts.html">
+          <span>Thoughts</span>
+          <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M1 8H14M8.5 2.5L14 8L8.5 13.5" />
+          </svg>
         </a>
-        <nav class="tty-bar__nav" aria-label="Pages">
-          <a href="./projects.html" class="is-current" aria-current="page">work/</a>
-          <a href="./thoughts.html">thoughts/</a>
-        </nav>
-        <div class="tty-bar__meta">
-          <span class="tty-bar__session">session</span>
-          <button class="theme-toggle" type="button" aria-label="Switch to light mode" data-theme-toggle>
-            <span class="theme-toggle__mode theme-toggle__mode--dark">dark</span>
-            <span class="theme-toggle__mode theme-toggle__mode--light">light</span>
-          </button>
-        </div>
-      </header>
-      <div class="tty-split">
-        <nav class="tty-tree" aria-label="Files">
-          <p class="tty-tree__label">~/</p>
-          <a href="./index.html">index</a>
-          <a href="./projects.html" class="is-current" aria-current="page">work/</a>
-          <a href="./thoughts.html">thoughts/</a>
-          <p class="tty-tree__label">ext/</p>
-          <a href="https://github.com/Zabau11" rel="noopener" target="_blank">github</a>
-          <a href="https://www.linkedin.com/in/david-sabau-256834401/" rel="noopener" target="_blank">linkedin</a>
-        </nav>
-        <main class="tty-buffer">
-          <article class="listing-card" data-animation-controller="true">
-            <h1 class="tty-comment"># shipped, tested, or in motion</h1>
-            <p class="tty-cmd">ls ./work</p>
-            <section class="work-list" data-animate style="--stagger: 2" aria-label="Selected work">
-            <a class="work-entry" href="https://ugcagent.app/" rel="noopener" target="_blank">
-              <span class="work-entry__meta tabular">01</span>
-              <span class="work-entry__title">UGC Agent</span>
-              <span class="work-entry__description">AI agent for UGC marketing.</span>
-            </a>
-
-            <a class="work-entry" href="https://www.clearize.app" rel="noopener" target="_blank">
-              <span class="work-entry__meta tabular">02</span>
-              <span class="work-entry__title">Clearize</span>
-              <span class="work-entry__description">AI photo cleanup for real estate listings.</span>
-            </a>
-
-            <a class="work-entry" href="https://peerfindr.com" rel="noopener" target="_blank">
-              <span class="work-entry__meta tabular">03</span>
-              <span class="work-entry__title">Peerfindr</span>
-              <span class="work-entry__description">Competitor monitoring for product signals.</span>
-            </a>
-
-            <a class="work-entry" href="https://modelmind.zabau.dev" rel="noopener" target="_blank">
-              <span class="work-entry__meta tabular">04</span>
-              <span class="work-entry__title">Modelmind</span>
-              <span class="work-entry__description">A prediction game against leading AI models.</span>
-            </a>
-
-            <a class="work-entry" href="https://groveyard.zabau.dev" rel="noopener" target="_blank">
-              <span class="work-entry__meta tabular">05</span>
-              <span class="work-entry__title">Groveyard</span>
-              <span class="work-entry__description">Git worktrees for AI coding agents.</span>
-            </a>
-
-            <a class="work-entry" href="https://whiteboard.zabau.dev" rel="noopener" target="_blank">
-              <span class="work-entry__meta tabular">06</span>
-              <span class="work-entry__title">Whiteboard</span>
-              <span class="work-entry__description">AI whiteboard, used for a job application, got rejected :)</span>
-            </a>
-          </section>
-          </article>
-          
-        </main>
-          <div class="code-drop" aria-hidden="true"><div class="code-drop__grid"><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-                      
-                      
-            .         
-               .. . ..
-     . .  .  ..  ..:.:</pre><pre class="code-drop__slice">                      
-            .         
-       ..           . 
-     .   . .    ..  . 
-:.   ..  .:.:... ..:. 
- ....... ... .:..:.: .</pre><pre class="code-drop__slice">                      
-.                .    
-  . .   . .   .       
-.  .....     .     .  
-. ... . .:....  ..  . 
-.:...::..: : .:....  .</pre><pre class="code-drop__slice">                      
-                      
-                      
- .                    
-... .  .    . .    .  
-. .. ..  ...          </pre><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-           .     .    
-          .     .     
-        ..  .  ....::.
-         .  ..........
-      . .....:.:..::::</pre><pre class="code-drop__slice">   .  ... . : :..::. .
-.....:..:...:. ..::.+:
-. . . :......++.+:+:*+
-.:.:..:.+:++++:++:+++*
-:.::::..++::++*****+**
-:.+:++++*+*+:++=++*++*</pre><pre class="code-drop__slice">.+:...+:.:  ..::. ::..
-+:::.:*:::+:.:**:.+:..
-**...:::=:::: .+.:+=::
-*+**:::+=+***+=+==:*+=
-*==:===%+**%+=+%=%*%+*
-+=*%*#*=*+*#*==*%+=*##</pre><pre class="code-drop__slice">*:::.: : ::.  .:.:...+
-:.=. *:.*:::.+::::.:+.
-+:=:..+=..**.....+.+++
-++=*=**+*+*:++**:=*+:*
-%%%*+%%+%=+**+%%+*+*:+
-%%##+*%##%*=%=+#=*%*+=</pre><pre class="code-drop__slice">.: .....:. .. ..  .. .
-.+..... :: . ...   . .
-*::.:: :+.::... . . . 
-*:***::::++:.:.:::....
-+++*****::+++:+:...::.
-+++*+*==**:*:+::+.+:.:</pre><pre class="code-drop__slice">    ..                
- ..    .              
-. .       .           
-.....  ..   ..        
-..::..:......  .      
-.::........ .. ..     </pre><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-                      
-                    . 
-                   .. 
-                    . 
-                     .</pre><pre class="code-drop__slice"> .   .  .........:.:.:
-...........::...::::::
-.... .. ....:.:...:+:+
- .  .........:.:.:.:++
-. ............:.:++++*
-............::++:::.:*</pre><pre class="code-drop__slice">+.:++*+::++*:**:+%%%*#
-+++::+*=+***+=++*+++=*
-++*:*++::*+:+=+*%=*%@%
-:**+*:+**%=+%=*%%#%*%%
-++*:++*==*=+=#%===**#%
-::=+**=+*=+%*%++*#@@%*</pre><pre class="code-drop__slice">+%#*+*+#%%*%**%#@@*=*%
-%%%%%=%#=##@##@=%%@@=@
-=%#@@=@*=#=#%@#@@#@##=
-=#*=**#@%@@@%@#@%@@%@%
-*#@@=@=##=%%%=@@%@@@@@
-@#@@#===#%@=@==@%@@@#%</pre><pre class="code-drop__slice">*@#@%@@@#*=*#=@*=##%%#
-@#@#%**#@#@%###%#%*%%=
-@@@%#%%@*##=@=%=#%#%#%
-####%#=@#@#@@@@@@%#*==
-@@@#=@@@=@%@@@=%@=*%@#
-@#@@=@#@@%@=@==##=#%@*</pre><pre class="code-drop__slice">*=+=%*+*:+:+***++.+::.
-#=+=*+%+=+*=:*:**++:::
-*=**#=%+=+++:==+:*+:+:
-#+#+==%=+=+=*=*++=+:++
-=*@#%*%+**%++==+:==*+:
-@%*=%*#*=+*%++**++*::+</pre><pre class="code-drop__slice">:.....:.:.......   .. 
-:+.:::::.:.... ..     
-:++.::::..............
-*.:+:::....... ..  .  
-++++:+::::::.:.. .....
-*++::::::........ ..  </pre><pre class="code-drop__slice">                      
-                      
-.                     
-                      
-.                     
-                      </pre></div></div>
-      </div>
-      <footer class="tty-status">
-        <span class="tabular" data-status-clock aria-label="Local time"></span>
-      </footer>
-    </div>
-    <script src="./script.js"></script>
+      </nav>
+      <h1>Work</h1>
+      <a class="project" rel="noopener" target="_blank" href="https://ugcagent.app/">
+        <svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M1 7h2v1h2v1h2v1h2V9h2V8h2V7h2v2h-2v1h-2v1H9v1H7v-1H5v-1H3V9H1zM1 11h2v1h2v1h2v1h2v-1h2v-1h2v-1h2v2h-2v1h-2v1H9v1H7v-1H5v-1H3v-1H1z"
+          />
+          <path d="M1 5h2V4h2V3h2V2h2v1h2v1h2v1h2v1h-2v1h-2v1H9v1H7V8H5V7H3V6H1z" />
+        </svg>
+        <span><b>UGC Agent</b><small>Data hub for creator marketing</small></span>
+        <svg class="arrow out" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3.5 12.5L12 4M4 4H12V12" />
+        </svg>
+      </a>
+      <a class="project" rel="noopener" target="_blank" href="https://www.clearize.app">
+        <svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M0 13h1v-2h1V9h1V7h1V5h1V4h1v2h1v2h1v2h1v2h1v1H0zM9 10h1V9h1V8h1v1h1v1h1v2h1v1h-4v-2H9z"
+          />
+          <path d="M11 1h2v1h1v2h-1v1h-2V4h-1V2h1z" />
+        </svg>
+        <span><b>Clearize</b><small>Real estate photo cleanup</small></span>
+        <svg class="arrow out" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3.5 12.5L12 4M4 4H12V12" />
+        </svg>
+      </a>
+      <a class="project" rel="noopener" target="_blank" href="https://peerfindr.com">
+        <svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M0 5h2V4h4v1h1v1h2V5h1V4h4v1h2v7h-1v1h-1v1h-4v-1H9v-1H7v1H6v1H2v-1H1v-1H0zM2 7v5h4V7zM10 7v5h4V7z"
+          />
+          <path d="M2 2h4v1H2zM10 2h4v1h-4z" />
+        </svg>
+        <span><b>Peerfindr</b><small>Competitor tracking</small></span>
+        <svg class="arrow out" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3.5 12.5L12 4M4 4H12V12" />
+        </svg>
+      </a>
+      <a class="project" rel="noopener" target="_blank" href="https://modelmind.zabau.dev">
+        <svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill-rule="evenodd" d="M2 3h12v10H2zM4 5v6h8V5z" />
+          <path d="M7 6h2v4H7zM5 8h6v1H5z" />
+        </svg>
+        <span><b>Modelmind</b><small>A prediction game against AI</small></span>
+        <svg class="arrow out" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3.5 12.5L12 4M4 4H12V12" />
+        </svg>
+      </a>
+      <a class="project" rel="noopener" target="_blank" href="https://groveyard.zabau.dev">
+        <svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M7 1h2v2h1v2h1v1h-1v1h1v1h1v1h-2v1h2v1h1v1h1v1H2v-1h1v-1h1v-1h2V9H4V8h1V7h1V6H5V5h1V3h1z"
+          />
+          <path d="M7 13h2v3H7zM1 4h1V3h1v1h1v1H3v1H2V5H1z" />
+        </svg>
+        <span><b>Groveyard</b><small>Git worktrees for AI agents</small></span>
+        <svg class="arrow out" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3.5 12.5L12 4M4 4H12V12" />
+        </svg>
+      </a>
+      <a class="project" rel="noopener" target="_blank" href="https://whiteboard.zabau.dev">
+        <svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill-rule="evenodd" d="M1 2h14v11H1zM2 3v9h12V3zM7 13h2v2H7z" />
+          <path d="M4 9h2V7h2V5h2V4h2v2h-2v1H8v2H6v1H4z" />
+        </svg>
+        <span><b>Whiteboard</b><small>A job application experiment</small></span>
+        <svg class="arrow out" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3.5 12.5L12 4M4 4H12V12" />
+        </svg>
+      </a>
+    </main>
+    <div class="lake" aria-hidden="true"></div>
   </body>
 </html>

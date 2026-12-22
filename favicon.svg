@@ -1,16 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Z favicon">
-  <rect width="64" height="64" rx="0" fill="#13110d" />
-  <text
-    x="50%"
-    y="50%"
-    fill="#f6f1e3"
-    font-family="ui-monospace, SF Mono, Menlo, Monaco, monospace"
-    font-size="40"
-    font-weight="500"
-    letter-spacing="-1"
-    dominant-baseline="central"
-    text-anchor="middle"
-  >
-    Z
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#15263a"/>
+  <path fill="#54738f" d="M0 17h4v-3h4v-3h5v3h4v2h6v-3h5v2h4v4H0z"/>
+  <path fill="#f3b3b0" d="M0 21h5v-2h6v2h5v2h5v-2h6v-2h5v5H0z"/>
 </svg>

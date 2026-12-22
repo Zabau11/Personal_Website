@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -9,7 +9,7 @@
       name="description"
       content="David Sabau. Coding and running for fun. Working on UGC Agent."
     />
-    <meta name="theme-color" content="#13110d" />
+    <meta name="theme-color" content="#15263a" />
     <script>
       window.va =
         window.va ||
@@ -22,239 +22,157 @@
     <meta property="og:site_name" content="zabau.ceo" />
     <meta property="og:url" content="https://zabau.ceo/" />
     <meta property="og:title" content="David Sabau" />
+    <meta property="og:description" content="Coding and running for fun. Working on UGC Agent." />
+    <meta property="og:image" content="https://zabau.ceo/images/preview.png?v=alpenglow" />
     <meta
-      property="og:description"
-      content="Coding and running for fun. Working on UGC Agent."
+      property="og:image:alt"
+      content="David Sabau with a pixel runner above a mountain lake at dusk."
     />
-    <meta property="og:image" content="https://zabau.ceo/images/preview.png?v=20260901" />
-    <meta property="og:image:alt" content="Current zabau.ceo home: david@zabau terminal with the now pane, work/, and thoughts/." />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="David Sabau" />
+    <meta name="twitter:description" content="Coding and running for fun. Working on UGC Agent." />
+    <meta name="twitter:image" content="https://zabau.ceo/images/preview.png?v=alpenglow" />
     <meta
-      name="twitter:description"
-      content="Coding and running for fun. Working on UGC Agent."
+      name="twitter:image:alt"
+      content="David Sabau with a pixel runner above a mountain lake at dusk."
     />
-    <meta name="twitter:image" content="https://zabau.ceo/images/preview.png?v=20260901" />
-    <meta name="twitter:image:alt" content="Current zabau.ceo home: david@zabau terminal with the now pane, work/, and thoughts/." />
-    <script>
-      (() => {
-        const storedTheme = (() => {
-          try {
-            return localStorage.getItem("theme");
-          } catch {
-            return null;
-          }
-        })();
-        const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-        const theme = storedTheme || (prefersLight ? "light" : "dark");
-        document.documentElement.dataset.theme = theme;
-      })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
-      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="./fonts/nothing-you-could-do.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./fonts/shantell-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script defer blocking="render" src="./ink.js"></script>
+    <script defer blocking="render" src="./sky.js"></script>
+    <script defer blocking="render" src="./landscape.js"></script>
+    <script defer blocking="render" src="./motion.js"></script>
   </head>
-  <body class="home-page">
-    <div class="tty site-root home-root" id="home">
-      <header class="tty-bar">
-        <a class="tty-bar__id" href="./index.html" aria-label="David Sabau home">
-          <span class="tty-bar__full">david@zabau</span><span class="tty-bar__prompt">:~</span>
-          <span class="tty-bar__short">zabau</span>
-        </a>
-        <nav class="tty-bar__nav" aria-label="Pages">
-          <a href="./projects.html">work/</a>
-          <a href="./thoughts.html">thoughts/</a>
-        </nav>
-        <div class="tty-bar__meta">
-          <span class="tty-bar__session">session</span>
-          <button class="theme-toggle" type="button" aria-label="Switch to light mode" data-theme-toggle>
-            <span class="theme-toggle__mode theme-toggle__mode--dark">dark</span>
-            <span class="theme-toggle__mode theme-toggle__mode--light">light</span>
-          </button>
-        </div>
+  <body>
+    <main id="home">
+      <header class="intro">
+        <h1>Hey, I’m David</h1>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="./images/runner.png" />
+          <img class="runner" src="./images/runner-run.gif" width="99" height="48" alt=""
+        /></picture>
       </header>
-      <div class="tty-split">
-        <nav class="tty-tree" aria-label="Files">
-          <p class="tty-tree__label">~/</p>
-          <a href="./index.html" class="is-current" aria-current="page">index</a>
-          <a href="./projects.html">work/</a>
-          <a href="./thoughts.html">thoughts/</a>
-          <p class="tty-tree__label">ext/</p>
-          <a href="https://github.com/Zabau11" rel="noopener" target="_blank">github</a>
-          <a href="https://www.linkedin.com/in/david-sabau-256834401/" rel="noopener" target="_blank">linkedin</a>
-        </nav>
-        <main class="tty-buffer">
-          <article class="index-card tty-pane">
-            <header class="tty-pane__head">
-              <p class="tty-pane__id" data-animate>now<span class="tty-caret" aria-hidden="true"></span></p>
-            </header>
-            <div class="tty-pane__grid">
-              <div class="tty-pane__main">
-                <h1 data-animate style="--stagger: 1">david sabau</h1>
-                <div class="tty-now">
-                  <p data-animate style="--stagger: 2">Coding and running for fun.</p>
-                  <p data-animate style="--stagger: 3">
-                    Working on
-                    <a href="https://ugcagent.app/" rel="noopener" target="_blank">UGC Agent</a>.
-                  </p>
-                  <p data-animate style="--stagger: 4">
-                    Check me out on
-                    <a href="https://strava.app.link/lq7HWtzQm5b" rel="noopener" target="_blank">Strava</a>, been lazy
-                    lately.
-                  </p>
-                </div>
-              </div>
-              <aside class="tty-pane__log" aria-label="Latest thoughts">
-                <p class="tty-pane__id" data-animate style="--stagger: 1">latest</p>
-                <a href="./hard-enough.html" data-animate style="--stagger: 2">want-it-hard-enough</a>
-                <a href="./2026.html" data-animate style="--stagger: 3">2026-so-far</a>
-              </aside>
-            </div>
-            <nav class="tty-keys" aria-label="Open">
-              <a href="./projects.html" data-animate style="--stagger: 5">
-                <strong>work/</strong>
-                <span>6 projects</span>
-              </a>
-              <a href="./thoughts.html" data-animate style="--stagger: 6">
-                <strong>thoughts/</strong>
-                <span>notes</span>
-              </a>
-            </nav>
-          </article>
-        </main>
-          <div class="code-drop" aria-hidden="true"><div class="code-drop__grid"><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-                      
-                      
-            .         
-               .. . ..
-     . .  .  ..  ..:.:</pre><pre class="code-drop__slice">                      
-            .         
-       ..           . 
-     .   . .    ..  . 
-:.   ..  .:.:... ..:. 
- ....... ... .:..:.: .</pre><pre class="code-drop__slice">                      
-.                .    
-  . .   . .   .       
-.  .....     .     .  
-. ... . .:....  ..  . 
-.:...::..: : .:....  .</pre><pre class="code-drop__slice">                      
-                      
-                      
- .                    
-... .  .    . .    .  
-. .. ..  ...          </pre><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-           .     .    
-          .     .     
-        ..  .  ....::.
-         .  ..........
-      . .....:.:..::::</pre><pre class="code-drop__slice">   .  ... . : :..::. .
-.....:..:...:. ..::.+:
-. . . :......++.+:+:*+
-.:.:..:.+:++++:++:+++*
-:.::::..++::++*****+**
-:.+:++++*+*+:++=++*++*</pre><pre class="code-drop__slice">.+:...+:.:  ..::. ::..
-+:::.:*:::+:.:**:.+:..
-**...:::=:::: .+.:+=::
-*+**:::+=+***+=+==:*+=
-*==:===%+**%+=+%=%*%+*
-+=*%*#*=*+*#*==*%+=*##</pre><pre class="code-drop__slice">*:::.: : ::.  .:.:...+
-:.=. *:.*:::.+::::.:+.
-+:=:..+=..**.....+.+++
-++=*=**+*+*:++**:=*+:*
-%%%*+%%+%=+**+%%+*+*:+
-%%##+*%##%*=%=+#=*%*+=</pre><pre class="code-drop__slice">.: .....:. .. ..  .. .
-.+..... :: . ...   . .
-*::.:: :+.::... . . . 
-*:***::::++:.:.:::....
-+++*****::+++:+:...::.
-+++*+*==**:*:+::+.+:.:</pre><pre class="code-drop__slice">    ..                
- ..    .              
-. .       .           
-.....  ..   ..        
-..::..:......  .      
-.::........ .. ..     </pre><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-                      
-                    . 
-                   .. 
-                    . 
-                     .</pre><pre class="code-drop__slice"> .   .  .........:.:.:
-...........::...::::::
-.... .. ....:.:...:+:+
- .  .........:.:.:.:++
-. ............:.:++++*
-............::++:::.:*</pre><pre class="code-drop__slice">+.:++*+::++*:**:+%%%*#
-+++::+*=+***+=++*+++=*
-++*:*++::*+:+=+*%=*%@%
-:**+*:+**%=+%=*%%#%*%%
-++*:++*==*=+=#%===**#%
-::=+**=+*=+%*%++*#@@%*</pre><pre class="code-drop__slice">+%#*+*+#%%*%**%#@@*=*%
-%%%%%=%#=##@##@=%%@@=@
-=%#@@=@*=#=#%@#@@#@##=
-=#*=**#@%@@@%@#@%@@%@%
-*#@@=@=##=%%%=@@%@@@@@
-@#@@#===#%@=@==@%@@@#%</pre><pre class="code-drop__slice">*@#@%@@@#*=*#=@*=##%%#
-@#@#%**#@#@%###%#%*%%=
-@@@%#%%@*##=@=%=#%#%#%
-####%#=@#@#@@@@@@%#*==
-@@@#=@@@=@%@@@=%@=*%@#
-@#@@=@#@@%@=@==##=#%@*</pre><pre class="code-drop__slice">*=+=%*+*:+:+***++.+::.
-#=+=*+%+=+*=:*:**++:::
-*=**#=%+=+++:==+:*+:+:
-#+#+==%=+=+=*=*++=+:++
-=*@#%*%+**%++==+:==*+:
-@%*=%*#*=+*%++**++*::+</pre><pre class="code-drop__slice">:.....:.:.......   .. 
-:+.:::::.:.... ..     
-:++.::::..............
-*.:+:::....... ..  .  
-++++:+::::::.:.. .....
-*++::::::........ ..  </pre><pre class="code-drop__slice">                      
-                      
-.                     
-                      
-.                     
-                      </pre></div></div>
+      <div class="about">
+        <p>I study in Cluj-Napoca. I code and run for fun.</p>
+        <p>
+          I’m working on
+          <a rel="noopener" target="_blank" href="https://ugcagent.app/">UGC Agent</a>, a data hub
+          for creator marketing. Some days I write cold emails. Other days I ship features.
+        </p>
+        <p>
+          I ran my first 10K this year. I log runs on
+          <a rel="noopener" target="_blank" href="https://strava.app.link/lq7HWtzQm5b">Strava</a>.
+        </p>
       </div>
-      <footer class="tty-status">
-        <span class="tabular" data-status-clock aria-label="Local time"></span>
+      <section aria-labelledby="work-heading">
+        <div class="section">
+          <h2 id="work-heading">Work</h2>
+          <a class="link" href="./projects.html">
+            <span>All work</span>
+            <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M1 8H14M8.5 2.5L14 8L8.5 13.5" />
+            </svg>
+          </a>
+        </div>
+        <a class="project" rel="noopener" target="_blank" href="https://ugcagent.app/">
+          <svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M1 7h2v1h2v1h2v1h2V9h2V8h2V7h2v2h-2v1h-2v1H9v1H7v-1H5v-1H3V9H1zM1 11h2v1h2v1h2v1h2v-1h2v-1h2v-1h2v2h-2v1h-2v1H9v1H7v-1H5v-1H3v-1H1z"
+            />
+            <path d="M1 5h2V4h2V3h2V2h2v1h2v1h2v1h2v1h-2v1h-2v1H9v1H7V8H5V7H3V6H1z" />
+          </svg>
+          <span><b>UGC Agent</b><small>Data hub for creator marketing</small></span>
+          <svg class="arrow out" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3.5 12.5L12 4M4 4H12V12" />
+          </svg>
+        </a>
+        <a class="project" rel="noopener" target="_blank" href="https://www.clearize.app">
+          <svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M0 13h1v-2h1V9h1V7h1V5h1V4h1v2h1v2h1v2h1v2h1v1H0zM9 10h1V9h1V8h1v1h1v1h1v2h1v1h-4v-2H9z"
+            />
+            <path d="M11 1h2v1h1v2h-1v1h-2V4h-1V2h1z" />
+          </svg>
+          <span><b>Clearize</b><small>Real estate photo cleanup</small></span>
+          <svg class="arrow out" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3.5 12.5L12 4M4 4H12V12" />
+          </svg>
+        </a>
+        <a class="project" rel="noopener" target="_blank" href="https://groveyard.zabau.dev">
+          <svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M7 1h2v2h1v2h1v1h-1v1h1v1h1v1h-2v1h2v1h1v1h1v1H2v-1h1v-1h1v-1h2V9H4V8h1V7h1V6H5V5h1V3h1z"
+            />
+            <path d="M7 13h2v3H7zM1 4h1V3h1v1h1v1H3v1H2V5H1z" />
+          </svg>
+          <span><b>Groveyard</b><small>Git worktrees for AI agents</small></span>
+          <svg class="arrow out" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3.5 12.5L12 4M4 4H12V12" />
+          </svg>
+        </a>
+      </section>
+      <section aria-labelledby="thoughts-heading">
+        <div class="section">
+          <h2 id="thoughts-heading">Thoughts</h2>
+          <a class="link" href="./thoughts.html">
+            <span>All thoughts</span>
+            <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M1 8H14M8.5 2.5L14 8L8.5 13.5" />
+            </svg>
+          </a>
+        </div>
+        <a class="note" href="./hard-enough.html">
+          <b>Want it hard enough</b>
+          <small>Sep 2026</small>
+        </a>
+        <a class="note" href="./2026.html">
+          <b>2026 so far</b>
+          <small>Apr 2026</small>
+        </a>
+      </section>
+      <footer>
+        <a class="link" rel="noopener" target="_blank" href="https://github.com/Zabau11">
+          <span>GitHub</span>
+          <svg class="arrow out" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3.5 12.5L12 4M4 4H12V12" /></svg
+        ></a>
+        <a class="link" rel="noopener" target="_blank" href="https://strava.app.link/lq7HWtzQm5b">
+          <span>Strava</span>
+          <svg class="arrow out" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3.5 12.5L12 4M4 4H12V12" /></svg
+        ></a>
+        <a
+          class="link"
+          rel="noopener"
+          target="_blank"
+          href="https://www.linkedin.com/in/david-sabau-256834401/"
+        >
+          <span>LinkedIn</span>
+          <svg class="arrow out" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3.5 12.5L12 4M4 4H12V12" /></svg
+        ></a>
       </footer>
-    </div>
-    <script src="./script.js"></script>
+    </main>
+    <div class="lake" aria-hidden="true"></div>
   </body>
 </html>

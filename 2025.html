@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -9,21 +9,30 @@
       name="description"
       content="A concise annual reflection on execution, product craft, discipline, and the habits that shaped 2025."
     />
-    <meta name="theme-color" content="#13110d" />
+    <meta name="theme-color" content="#15263a" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="zabau.ceo" />
     <meta property="og:url" content="https://zabau.ceo/2025.html" />
     <meta property="og:title" content="2025 | David Sabau" />
-    <meta property="og:description" content="A concise annual reflection on execution, product craft, discipline, and the habits that shaped 2025." />
-    <meta property="og:image" content="https://zabau.ceo/images/preview.png?v=20260901" />
-    <meta property="og:image:alt" content="Current zabau.ceo home: david@zabau terminal with the now pane, work/, and thoughts/." />
+    <meta
+      property="og:description"
+      content="A concise annual reflection on execution, product craft, discipline, and the habits that shaped 2025."
+    />
+    <meta property="og:image" content="https://zabau.ceo/images/preview.png?v=alpenglow" />
+    <meta
+      property="og:image:alt"
+      content="David Sabau with a pixel runner above a mountain lake at dusk."
+    />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="2025 | David Sabau" />
-    <meta name="twitter:description" content="A concise annual reflection on execution, product craft, discipline, and the habits that shaped 2025." />
-    <meta name="twitter:image" content="https://zabau.ceo/images/preview.png?v=20260901" />
+    <meta
+      name="twitter:description"
+      content="A concise annual reflection on execution, product craft, discipline, and the habits that shaped 2025."
+    />
+    <meta name="twitter:image" content="https://zabau.ceo/images/preview.png?v=alpenglow" />
     <script>
       window.va =
         window.va ||
@@ -32,226 +41,86 @@
         };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script>
-      (() => {
-        const storedTheme = (() => {
-          try {
-            return localStorage.getItem("theme");
-          } catch {
-            return null;
-          }
-        })();
-        const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-        const theme = storedTheme || (prefersLight ? "light" : "dark");
-        document.documentElement.dataset.theme = theme;
-      })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
-      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="./fonts/nothing-you-could-do.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./fonts/shantell-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script defer blocking="render" src="./ink.js"></script>
+    <script defer blocking="render" src="./sky.js"></script>
+    <script defer blocking="render" src="./landscape.js"></script>
+    <script defer blocking="render" src="./motion.js"></script>
   </head>
-  <body class="entry-page">
-    <div class="tty site-root subpage-root">
-      <header class="tty-bar">
-        <a class="tty-bar__id" href="./index.html" aria-label="David Sabau home">
-          <span class="tty-bar__full">david@zabau</span><span class="tty-bar__prompt">:~</span>
-          <span class="tty-bar__short">zabau</span>
+  <body>
+    <main class="essay">
+      <nav class="pages" aria-label="Pages">
+        <a class="link" href="./thoughts.html">
+          <svg class="arrow back" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M15 8H2M7.5 2.5L2 8L7.5 13.5" />
+          </svg>
+          <span>Thoughts</span></a
+        >
+        <a class="link" href="./index.html">
+          <span>Home</span>
+          <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M1 8H14M8.5 2.5L14 8L8.5 13.5" />
+          </svg>
         </a>
-        <nav class="tty-bar__nav" aria-label="Pages">
-          <a href="./projects.html">work/</a>
-          <a href="./thoughts.html" class="is-current" aria-current="page">thoughts/</a>
-        </nav>
-        <div class="tty-bar__meta">
-          <span class="tty-bar__session">session</span>
-          <button class="theme-toggle" type="button" aria-label="Switch to light mode" data-theme-toggle>
-            <span class="theme-toggle__mode theme-toggle__mode--dark">dark</span>
-            <span class="theme-toggle__mode theme-toggle__mode--light">light</span>
-          </button>
+      </nav>
+      <article>
+        <header class="entry-header">
+          <h1>2025</h1>
+          <p class="entry-date">December 31, 2025</p>
+        </header>
+
+        <div class="entry-body">
+          <p>
+            2025 was a total whirlwind. It kicked off with the high-stakes finale of senior year,
+            where I wrapped up my baccalaureate and secured university admission with the top grade.
+            I am incredibly grateful for the friends who were by my side and the countless memories
+            we built during those final months.
+          </p>
+
+          <p>
+            The latter half of the year brought a major transition: moving to Cluj-Napoca to start a
+            new chapter. University has been an excellent fit, and diving into AI and Computer
+            Science feels like exactly the right path. I have loved building a new network of
+            connections here while keeping my long-term friendships stronger than ever. During this
+            time, I also took a trip to Madrid; it is an incredible city with a culture I really
+            connected with, and it is definitely a place I could see myself living one day.
+          </p>
+
+          <p>
+            However, one of the most defining shifts of the year was discovering running. It is a
+            demanding, "crazy" sport to say the least, but it has completely transformed my routine.
+            Beyond just maintaining a healthy lifestyle, running has taught me how to push past my
+            own limits and find a new level of discipline.
+          </p>
+
+          <p>
+            Looking back, I am deeply grateful for every milestone and every mile covered. I am
+            heading into the next year with more momentum than ever.
+          </p>
         </div>
-      </header>
-      <div class="tty-split">
-        <nav class="tty-tree" aria-label="Files">
-          <p class="tty-tree__label">~/</p>
-          <a href="./index.html">index</a>
-          <a href="./projects.html">work/</a>
-          <a href="./thoughts.html" class="is-current" aria-current="page">thoughts/</a>
-          <p class="tty-tree__label">ext/</p>
-          <a href="https://github.com/Zabau11" rel="noopener" target="_blank">github</a>
-          <a href="https://www.linkedin.com/in/david-sabau-256834401/" rel="noopener" target="_blank">linkedin</a>
-        </nav>
-        <main class="tty-buffer">
-          <p class="tty-cmd">cat ./thoughts/annual-reflection-2025</p>
-          <article class="prose prose--entry" data-animation-controller="true">
-            <header class="entry-header">
-              <h1 data-animate>2025</h1>
-              <p class="entry-date" data-animate style="--stagger: 1">December 31, 2025</p>
-            </header>
-
-            <div class="entry-body">
-              <p data-animate style="--stagger: 2">
-                2025 was a total whirlwind. It kicked off with the high-stakes finale of senior
-                year, where I wrapped up my baccalaureate and secured university admission with the
-                top grade. I am incredibly grateful for the friends who were by my side and the
-                countless memories we built during those final months.
-              </p>
-
-              <p data-animate style="--stagger: 3">
-                The latter half of the year brought a major transition: moving to Cluj-Napoca to
-                start a new chapter. University has been an excellent fit, and diving into AI and
-                Computer Science feels like exactly the right path. I have loved building a new
-                network of connections here while keeping my long-term friendships stronger than
-                ever. During this time, I also took a trip to Madrid; it is an incredible city with
-                a culture I really connected with, and it is definitely a place I could see myself
-                living one day.
-              </p>
-
-              <p data-animate style="--stagger: 4">
-                However, one of the most defining shifts of the year was discovering running. It is
-                a demanding, "crazy" sport to say the least, but it has completely transformed my
-                routine. Beyond just maintaining a healthy lifestyle, running has taught me how to
-                push past my own limits and find a new level of discipline.
-              </p>
-
-              <p data-animate style="--stagger: 5">
-                Looking back, I am deeply grateful for every milestone and every mile covered. I am
-                heading into the next year with more momentum than ever.
-              </p>
-
-            </div>
-          </article>
-          
-        </main>
-          <p class="scroll-hint" data-scroll-hint data-state="continue" aria-hidden="true">scroll to continue</p>
-          <div class="code-drop" aria-hidden="true"><div class="code-drop__grid"><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-                      
-                      
-            .         
-               .. . ..
-     . .  .  ..  ..:.:</pre><pre class="code-drop__slice">                      
-            .         
-       ..           . 
-     .   . .    ..  . 
-:.   ..  .:.:... ..:. 
- ....... ... .:..:.: .</pre><pre class="code-drop__slice">                      
-.                .    
-  . .   . .   .       
-.  .....     .     .  
-. ... . .:....  ..  . 
-.:...::..: : .:....  .</pre><pre class="code-drop__slice">                      
-                      
-                      
- .                    
-... .  .    . .    .  
-. .. ..  ...          </pre><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-           .     .    
-          .     .     
-        ..  .  ....::.
-         .  ..........
-      . .....:.:..::::</pre><pre class="code-drop__slice">   .  ... . : :..::. .
-.....:..:...:. ..::.+:
-. . . :......++.+:+:*+
-.:.:..:.+:++++:++:+++*
-:.::::..++::++*****+**
-:.+:++++*+*+:++=++*++*</pre><pre class="code-drop__slice">.+:...+:.:  ..::. ::..
-+:::.:*:::+:.:**:.+:..
-**...:::=:::: .+.:+=::
-*+**:::+=+***+=+==:*+=
-*==:===%+**%+=+%=%*%+*
-+=*%*#*=*+*#*==*%+=*##</pre><pre class="code-drop__slice">*:::.: : ::.  .:.:...+
-:.=. *:.*:::.+::::.:+.
-+:=:..+=..**.....+.+++
-++=*=**+*+*:++**:=*+:*
-%%%*+%%+%=+**+%%+*+*:+
-%%##+*%##%*=%=+#=*%*+=</pre><pre class="code-drop__slice">.: .....:. .. ..  .. .
-.+..... :: . ...   . .
-*::.:: :+.::... . . . 
-*:***::::++:.:.:::....
-+++*****::+++:+:...::.
-+++*+*==**:*:+::+.+:.:</pre><pre class="code-drop__slice">    ..                
- ..    .              
-. .       .           
-.....  ..   ..        
-..::..:......  .      
-.::........ .. ..     </pre><pre class="code-drop__slice">                      
-                      
-                      
-                      
-                      
-                      </pre><pre class="code-drop__slice">                      
-                      
-                    . 
-                   .. 
-                    . 
-                     .</pre><pre class="code-drop__slice"> .   .  .........:.:.:
-...........::...::::::
-.... .. ....:.:...:+:+
- .  .........:.:.:.:++
-. ............:.:++++*
-............::++:::.:*</pre><pre class="code-drop__slice">+.:++*+::++*:**:+%%%*#
-+++::+*=+***+=++*+++=*
-++*:*++::*+:+=+*%=*%@%
-:**+*:+**%=+%=*%%#%*%%
-++*:++*==*=+=#%===**#%
-::=+**=+*=+%*%++*#@@%*</pre><pre class="code-drop__slice">+%#*+*+#%%*%**%#@@*=*%
-%%%%%=%#=##@##@=%%@@=@
-=%#@@=@*=#=#%@#@@#@##=
-=#*=**#@%@@@%@#@%@@%@%
-*#@@=@=##=%%%=@@%@@@@@
-@#@@#===#%@=@==@%@@@#%</pre><pre class="code-drop__slice">*@#@%@@@#*=*#=@*=##%%#
-@#@#%**#@#@%###%#%*%%=
-@@@%#%%@*##=@=%=#%#%#%
-####%#=@#@#@@@@@@%#*==
-@@@#=@@@=@%@@@=%@=*%@#
-@#@@=@#@@%@=@==##=#%@*</pre><pre class="code-drop__slice">*=+=%*+*:+:+***++.+::.
-#=+=*+%+=+*=:*:**++:::
-*=**#=%+=+++:==+:*+:+:
-#+#+==%=+=+=*=*++=+:++
-=*@#%*%+**%++==+:==*+:
-@%*=%*#*=+*%++**++*::+</pre><pre class="code-drop__slice">:.....:.:.......   .. 
-:+.:::::.:.... ..     
-:++.::::..............
-*.:+:::....... ..  .  
-++++:+::::::.:.. .....
-*++::::::........ ..  </pre><pre class="code-drop__slice">                      
-                      
-.                     
-                      
-.                     
-                      </pre></div></div>
-      </div>
-      <footer class="tty-status">
-        <span class="tabular" data-status-clock aria-label="Local time"></span>
-      </footer>
-    </div>
-    <script src="./script.js"></script>
+      </article>
+      <a class="link" href="./thoughts.html">
+        <svg class="arrow back" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M15 8H2M7.5 2.5L2 8L7.5 13.5" />
+        </svg>
+        <span>All thoughts</span></a
+      >
+    </main>
+    <div class="lake" aria-hidden="true"></div>
   </body>
 </html>

@@ -1,39 +1,23 @@
-# David Sabau - Personal Website
+# David Sabau
 
-Personal portfolio and writing site for [davidsabau](https://zabau.ceo), built as a lightweight static website.
+[Personal site and essays](https://zabau.ceo) in HTML, CSS and vanilla JavaScript.
 
-## Live Site
+## Local preview
 
-- [https://zabau.ceo](https://zabau.ceo)
+Run `python3 -m http.server 5500 --bind 127.0.0.1` from the project directory and open [the local site](http://127.0.0.1:5500/). There is no build step.
 
-## Stack
+Home, Work and Thoughts each have their own HTML file. Home previews both Work and Thoughts, including the two latest essays.
 
-- HTML
-- CSS
-- Vanilla JavaScript
+## Files
 
-## Project Structure
+- `index.html`, `projects.html` and `thoughts.html` contain the three main pages.
+- `hard-enough.html`, `2026.html` and `2025.html` contain the essays. The old `writing.html` URL redirects to Thoughts.
+- `styles.css` controls the layout and colors.
+- `sky.js` draws the night behind every page: stars, shooting stars and the aurora.
+- `landscape.js` draws the lake at the end of every page, with mountains that rise on scroll and water that ripples under the pointer.
+- `ink.js` writes headings stroke by stroke. It covers letters, digits and common punctuation, so new essay titles work without extra steps.
+- `motion.js` times the entrances, the swaying words and the runner's lap. With reduced motion on, everything stays still.
+- `images/` contains the runner, still versions of the lake for browsers without JavaScript and the social preview.
+- `fonts/` contains Nothing You Could Do and Shantell Sans with their licenses.
 
-- `index.html` - main homepage
-- `projects.html` - selected work index
-- `writing.html` - writing archive index
-- `2025.html`, `2026.html` - yearly writing entries
-- `styles.css` - global styles
-- `script.js` - client-side interactions
-- `images/` - site images
-- `favicon.svg`, `background-vibe.svg` - visual assets
-
-## Run Locally
-
-Option 1 (quick preview):
-
-1. Open `index.html` directly in your browser.
-
-Option 2 (local server):
-
-1. Run `python3 -m http.server 5500`
-2. Visit `http://127.0.0.1:5500`
-
-## Notes
-
-- The site includes Vercel Web Analytics (`/_vercel/insights/script.js`).
+Vercel supplies the analytics script at `/_vercel/insights/script.js` in production.
