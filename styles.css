@@ -555,3 +555,108 @@ small,
     transition: none !important;
   }
 }
+
+/* Phones have no room for side art, so large contour patches sit in the gaps instead. The text
+   doesn't move. The image is only a mask: its dots are painted lavender, with a yellow ripple. */
+@property --ripple {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: -60%;
+}
+@media (max-width: 640px) {
+  body::before,
+  body::after,
+  .contour-shimmer {
+    display: none;
+  }
+
+  main,
+  .intro,
+  .section,
+  footer {
+    position: relative;
+  }
+
+  .intro::after,
+  .section::before,
+  footer::before,
+  main:not(#home)::before,
+  main::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 170px;
+    height: 280px;
+    pointer-events: none;
+    background: radial-gradient(
+      circle 140px at var(--summit) 50%,
+      #ab98ff calc(var(--ripple) - 40%),
+      #fbf6a0 calc(var(--ripple) - 16%) calc(var(--ripple) + 16%),
+      #ab98ff calc(var(--ripple) + 40%)
+    );
+    /* The summit sits just inside an edge, and the patch fades where it reaches behind the text.
+       The box never leaves the screen, so it can't widen the page. */
+    mask-image:
+      url("./images/contour-patch.png"),
+      linear-gradient(var(--inward), #000 40px, #0007 95px, #0000 165px);
+    mask-size:
+      280px 280px,
+      100% 100%;
+    mask-position: var(--crop) center;
+    mask-repeat: no-repeat;
+    mask-composite: intersect;
+  }
+
+  .intro::after,
+  section + section > .section::before,
+  main:not(#home)::before,
+  #home::after {
+    left: auto;
+    right: calc(50% - 50vw);
+    --inward: to left;
+    --crop: left;
+    --summit: 140px;
+  }
+  .section::before,
+  footer::before,
+  main:not(#home)::after {
+    left: calc(50% - 50vw);
+    --inward: to right;
+    --crop: right;
+    --summit: 30px;
+  }
+
+  .intro::after {
+    top: -128px;
+  }
+  .section::before {
+    top: -112px;
+  }
+  footer::before {
+    top: -110px;
+  }
+  main:not(#home)::before {
+    top: -80px;
+  }
+  main::after {
+    bottom: -150px;
+  }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .intro::after,
+  .section::before,
+  footer::before,
+  main:not(#home)::before,
+  main::after {
+    animation: ripple 3.6s linear infinite;
+  }
+  .section::before,
+  main::after {
+    animation-delay: -1.8s;
+  }
+}
+@keyframes ripple {
+  to {
+    --ripple: 145%;
+  }
+}
