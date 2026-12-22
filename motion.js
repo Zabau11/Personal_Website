@@ -1,9 +1,7 @@
-// Choreography: headings are written in ink, everything else rises in behind them,
-// and words sway away from the pointer. Nothing here runs with reduced motion on.
-(async () => {
+// Headings fade up, content rises into view, and words sway away from the pointer.
+(() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const headings = [...document.querySelectorAll("h1, h2")];
   const items = [
     ...document.querySelectorAll(
       ".pages, .about p, .section .link, .project, .note, footer .link, .entry-date, .entry-body > p, .essay > .link",
@@ -12,12 +10,6 @@
   // If the page was already on screen before this ran, don't blink it out and back in.
   const painted = performance.getEntriesByName("first-contentful-paint").length > 0;
   const onScreen = (element) => element.getBoundingClientRect().top < innerHeight * 0.96;
-  const first = headings[0];
-
-  for (const heading of headings) {
-    if (heading !== first || !painted) heading.classList.add("inking");
-  }
-
   function rise(element, delay = 0) {
     element.style.opacity = "";
     element.animate(
@@ -40,25 +32,21 @@
     }
   }
 
-  // Wait for the handwriting font, but never leave a heading blank because of it.
-  const wait = new Promise((resolve) => setTimeout(resolve, 1500));
-  await Promise.race([document.fonts.load("42px Signature"), wait]);
+  for (const heading of document.querySelectorAll("h2")) {
+    if (!onScreen(heading)) {
+      heading.classList.add("heading-pending");
+      later.push(heading);
+    }
+  }
 
-  const home = document.querySelector("#home");
-  if (first && !painted) writeInk(first, { duration: home ? 1250 : 1000, delay: home ? 520 : 120 });
-
-  const ready = performance.now();
-  let queue = 0;
   const observer = new IntersectionObserver(
     (entries) => {
       let stagger = 0;
       for (const { isIntersecting, target } of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
-        if (target.matches("h1, h2")) {
-          // On arrival, section headings wait for the first one to finish.
-          const delay = performance.now() - ready < 400 ? 1450 + 350 * queue++ : 0;
-          writeInk(target, { duration: 650, delay });
+        if (target.classList.contains("heading-pending")) {
+          target.classList.remove("heading-pending");
         } else {
           rise(target, 55 * stagger++);
         }
@@ -66,29 +54,21 @@
     },
     { rootMargin: "0px 0px -6% 0px" },
   );
-  for (const element of [...headings.slice(1), ...later]) observer.observe(element);
+  for (const element of later) observer.observe(element);
 
-  // Click the heading to see it written again.
-  first?.addEventListener("click", () => {
-    if (!first.classList.contains("inking")) writeInk(first, { duration: 1100 });
-  });
-
-  // Click the runner and he laps the page.
+  // Give the runner a short hop without sending him across the page.
   const runner = document.querySelector(".runner");
   runner?.addEventListener("click", () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (runner.getAnimations().some((animation) => animation.playState === "running")) return;
-    const { left, right } = runner.getBoundingClientRect();
-    const lap = [
-      { transform: "none", easing: "cubic-bezier(.5, 0, .9, .6)" },
-      { transform: `translateX(${innerWidth - left}px)`, offset: 0.38 },
-      {
-        transform: `translateX(${-right}px)`,
-        offset: 0.381,
-        easing: "cubic-bezier(.2, .6, .35, 1)",
-      },
-      { transform: "none" },
-    ];
-    runner.animate(lap, { duration: 2600 });
+    runner.animate(
+      [
+        { translate: "0 0", easing: "cubic-bezier(.16, 1, .3, 1)" },
+        { translate: "12px -18px", offset: 0.4, easing: "cubic-bezier(.5, 0, .75, .5)" },
+        { translate: "0 0" },
+      ],
+      { duration: 440 },
+    );
   });
 
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) sway();

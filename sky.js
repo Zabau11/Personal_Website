@@ -1,5 +1,4 @@
-// The night behind every page: pixel stars, shooting stars and an aurora.
-// One aurora hangs above the heading and a brighter one stands behind the mountains at the end.
+// Pixel stars behind every page and an aurora behind the mountains at the end.
 (() => {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
@@ -15,8 +14,8 @@
   const palette = new Uint32Array(
     new Uint8Array(
       [
-        0x15263a, 0x1d3249, 0x2b4560, 0x3a5673, 0x54738f, 0x7391aa, 0x9db4c5, 0xf3b3b0, 0xf3eeea,
-        0xf59ca4, 0xf9c9be, 0xc98394, 0x6b5f7d,
+        0x3326a2, 0x382caf, 0x5140bf, 0x6551c6, 0x7964d5, 0x9887e5, 0xb1a1f2, 0xe8e18e, 0xfff8ea,
+        0xf4ef91, 0xfff7b5, 0xa79a69, 0x7463a8,
       ].flatMap((color) => [color >> 16, (color >> 8) & 255, color & 255, 255]),
     ).buffer,
   );
@@ -46,9 +45,6 @@
 
   let width, height, cell, image, pixels;
   let pointer = { x: -999, y: -999 };
-  let comets = [];
-  let nextComet = 2.4;
-  let last = 0;
   let drawnAt = -1000;
   let scrolled = true;
 
@@ -104,7 +100,6 @@
     const scroll = scrollY / cell;
     const phone = width === 195;
 
-    aurora((phone ? 24 : 40) - scroll * 0.8, phone ? 40 : 66, 0.72, time, 0);
     if (lake) {
       const box = lake.getBoundingClientRect();
       const tall = phone ? 66 : 104;
@@ -139,53 +134,13 @@
       }
     }
 
-    for (const comet of comets) {
-      const fade = min(1, (comet.life - comet.age) * 4);
-      for (let i = 0; i < comet.tail; i++) {
-        const part = i / comet.tail;
-        const x = round(comet.x - comet.vx * part * 0.11);
-        const y = round(comet.y - comet.vy * part * 0.11);
-        if ((1 - part) * fade < bayer[(x & 7) + (y & 7) * 8] * 0.9) continue;
-        const color = part < 0.06 ? 8 : part < 0.25 ? 10 : part < 0.5 ? 9 : part < 0.75 ? 11 : 12;
-        plot(x, y, color);
-        if (part < 0.16) plot(x, y + 1, color);
-      }
-    }
     context.putImageData(image, 0, 0);
-  }
-
-  function launch(x, y, direction) {
-    const speed = (width === 720 ? 300 : 150) * (0.85 + Math.random() * 0.4);
-    comets.push({
-      x,
-      y,
-      vx: speed * direction,
-      vy: speed * (0.32 + Math.random() * 0.22),
-      tail: width === 720 ? 46 : 26,
-      life: 0.95 + Math.random() * 0.4,
-      age: 0,
-    });
   }
 
   function tick(now) {
     const time = Date.now() / 1000 - 1.76e9; // Shared by every page, so the aurora never jumps.
-    const elapsed = min(0.05, (now - last) / 1000);
-    last = now;
-    nextComet -= elapsed;
-    if (nextComet < 0) {
-      const direction = Math.random() < 0.5 ? 1 : -1;
-      const edge = Math.random() * 0.45;
-      launch(width * (direction > 0 ? edge : 1 - edge), Math.random() * height * 0.3, direction);
-      nextComet = 4 + Math.random() * 6;
-    }
-    for (const comet of comets) {
-      comet.age += elapsed;
-      comet.x += comet.vx * elapsed;
-      comet.y += comet.vy * elapsed;
-    }
-    comets = comets.filter((comet) => comet.age < comet.life);
-    // The night moves slowly, so it only needs full speed for comets and scrolling.
-    if (comets.length || scrolled || now - drawnAt > 80) {
+    // Draw at full speed while scrolling and less often for ambient motion.
+    if (scrolled || now - drawnAt > 80) {
       draw(time);
       drawnAt = now;
       scrolled = false;
@@ -209,13 +164,6 @@
   addEventListener("pointermove", (event) => {
     if (event.pointerType === "mouse")
       pointer = { x: event.clientX / cell, y: event.clientY / cell };
-  });
-  // Click any empty bit of night to send a shooting star from there.
-  addEventListener("click", (event) => {
-    if (still.matches || event.target.closest("a, .runner, .lake, h1")) return;
-    if (!getSelection().isCollapsed) return;
-    const x = event.clientX / cell;
-    launch(x, event.clientY / cell, x < width / 2 ? 1 : -1);
   });
   still.addEventListener("change", () => (still.matches ? draw(0) : requestAnimationFrame(tick)));
 
