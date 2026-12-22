@@ -21,6 +21,7 @@
   --accent: #f4ef91;
 }
 body {
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -47,9 +48,11 @@ body {
   initial-value: -24%;
 }
 
-/* Keep the dots fixed and brighten them through a mask on each side. */
+/* Keep a visible copy of the artwork underneath the shimmer. */
 body::before,
-body::after {
+body::after,
+.contour-shimmer::before,
+.contour-shimmer::after {
   content: "";
   position: fixed;
   z-index: -1;
@@ -58,44 +61,66 @@ body::after {
   pointer-events: none;
   background: url("./images/contours.png") var(--edge) center / 200% 100% no-repeat;
   image-rendering: pixelated;
-  --margin-mask: linear-gradient(var(--inward), #000, transparent max(24px, calc(100% - 288px)));
-  mask-image: var(--margin-mask);
 }
 
-body::before {
+body::before,
+.contour-shimmer::before {
   left: 0;
   --edge: left;
   --inward: to right;
   --wave-direction: to bottom;
 }
 
-body::after {
+body::after,
+.contour-shimmer::after {
   right: 0;
   --edge: right;
   --inward: to left;
   --wave-direction: to top;
 }
 
+body::before,
+body::after {
+  mask-image: linear-gradient(var(--inward), #000, transparent max(24px, calc(100% - 288px)));
+}
+
+.contour-shimmer {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  body::before,
-  body::after {
-    filter: brightness(1.95) saturate(0.8);
-    mask-image: var(--margin-mask),
-      linear-gradient(
-        var(--wave-direction),
-        #0004 calc(var(--contour-glow) - 24%),
-        #000a calc(var(--contour-glow) - 12%),
-        #000 calc(var(--contour-glow) - 4%) calc(var(--contour-glow) + 4%),
-        #000a calc(var(--contour-glow) + 12%),
-        #0004 calc(var(--contour-glow) + 24%)
-      );
-    mask-composite: intersect;
+  .contour-shimmer {
+    display: block;
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    mask-image: linear-gradient(
+      to right,
+      #000,
+      transparent max(24px, calc(50% - 288px)),
+      transparent min(calc(100% - 24px), calc(50% + 288px)),
+      #000
+    );
   }
 
-  body::before {
+  .contour-shimmer::before,
+  .contour-shimmer::after {
+    filter: brightness(1.95) saturate(0.8);
+    mask-image: linear-gradient(
+      var(--wave-direction),
+      transparent calc(var(--contour-glow) - 24%),
+      #0008 calc(var(--contour-glow) - 12%),
+      #000 calc(var(--contour-glow) - 4%) calc(var(--contour-glow) + 4%),
+      #0008 calc(var(--contour-glow) + 12%),
+      transparent calc(var(--contour-glow) + 24%)
+    );
+  }
+
+  .contour-shimmer::before {
     animation: contour-shimmer 3.3s -1.1s linear infinite;
   }
-  body::after {
+  .contour-shimmer::after {
     animation: contour-shimmer 4.2s -2.7s linear infinite;
   }
 }
